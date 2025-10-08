@@ -4,6 +4,10 @@
  *
  * @link https://core.trac.wordpress.org/ticket/54272
  *
- * @package myackley
+ * @package myackleyV10
  * @since 1.0.0
  */
+
+/*
+Template Name: Index
+*/

@@ -7,6 +7,14 @@ Description: A new WordPress theme built from scratch.
 Version: 1.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: myackley
+Text Domain: myackleyV10
 */
-*/
+
+main {
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.lead {}

@@ -4,6 +4,51 @@
  *
  * @link https://developer.wordpress.org/themes/basics/theme-functions/
  *
- * @package myackley
+ * @package myackleyV10
  * @since 1.0.0
  */
+
+function myackleyV10_register_pattern_categories() {
+
+    if ( function_exists( 'register_block_pattern_category' ) ) {
+
+        register_block_pattern_category(
+
+            'hero',
+
+            array(
+
+                'label' => __( 'Hero', 'myackleyV10' ),
+
+                'description' => __( 'Patterns for top of page', 'myackleyV10' ),
+
+            )
+
+        );
+
+        register_block_pattern_category(
+
+            'intro',
+
+            array(
+
+                'label' => __( 'Intro', 'myackleyV10' ),
+
+                'description' => __( 'Patterns for intro of Home page', 'myackleyV10' ),
+
+            )
+
+        );
+
+    }
+
+}
+
+add_action( 'init', 'myackleyV10_register_pattern_categories' );
+
+
+add_filter( 'render_block_core/post-title', function( $block_content, $block ) {
+	if(!empty($block["attrs"]["className"]) && $block["attrs"]["className"] != "portfolio-query") return $block_content;
+		
+	return sprintf("%s<div style='margin-bottom:%s'><a href='%s' target='_blank' rel='noopener'>Website</a></h3><p><em>%s</em><br/>%s</p><p>%s</p></div>",$block_content,"10px",get_field("url"),DateTime::createFromFormat('Ymd', get_field("created_date"))->format('m/d/Y'),get_field("about"),get_field("solutions"));
+}, 10, 2 );
