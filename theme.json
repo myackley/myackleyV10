@@ -1,6 +1,6 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
-	"version": 2,
+	"version": 3,
 	"settings": {
 		"appearanceTools": true,
 		"color": {
@@ -29,6 +29,11 @@
 					"slug": "white",
 					"color": "#ffffff",
 					"name": "White"
+				},
+                {
+					"slug": "background",
+					"color": "#0d141f",
+					"name": "Background"
 				}
 			]
     	},
@@ -38,33 +43,81 @@
                     "name": "Helvetica or Arial",
                     "slug": "helvetica-arial",
                     "fontFamily": "Helvetica Neue, Helvetica, Arial, sans-serif"
+                },
+                {
+                    "name": "Archivo Regular",
+                    "slug": "archivo-regular",
+                    "fontFamily": "Archivo Regular",
+                    "fontFace": [
+                        {
+                            "fontFamily": "Archivo Regular",
+                            "src": [
+                                "file:./assets/fonts/Archivo-Regular.ttf"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Archivo Italic",
+                    "slug": "archivo-italic",
+                    "fontFamily": "Archivo Italic",
+                    "fontFace": [
+                        {
+                            "fontFamily": "Archivo Italic",
+                            "src": [
+                                "file:./assets/fonts/Archivo-Italic.ttf"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Archivo Bold",
+                    "slug": "archivo-bold",
+                    "fontFamily": "Archivo Bold",
+                    "fontFace": [
+                        {
+                            "fontFamily": "Archivo Bold",
+                            "src": [
+                                "file:./assets/fonts/Archivo-Bold.ttf"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Archivo Narrow Bold",
+                    "slug": "archivonarrow-bold",
+                    "fontFamily": "Archivo Narrow Bold",
+                    "fontFace": [
+                        {
+                            "fontFamily": "Archivo Narrow Bold",
+                            "src": [
+                                "file:./assets/fonts/ArchivoNarrow-Bold.ttf"
+                            ]
+                        }
+                    ]
                 }
             ],
             "fontSizes":[
                 {
-                    "slug": "size5",
-                    "size": "5rem",
-                    "name": "Size 5"
-                },
-                {
-                    "slug": "size4",
+                    "slug": "xl",
                     "size": "4rem",
-                    "name": "Size 4"
+                    "name": "Extra Large"
                 },
                 {
-                    "slug": "size3",
+                    "slug": "lg",
                     "size": "3rem",
-                    "name": "Size 3"
+                    "name": "Large"
                 },
                 {
-                    "slug": "size2",
-                    "size": "1rem",
-                    "name": "Size 2"
+                    "slug": "md",
+                    "size": "2rem",
+                    "name": "Medium"
                 },
                 {
-                    "slug": "size1",
+                    "slug": "sm",
                     "size": "1rem",
-                    "name": "Size 1"
+                    "name": "Small",
+                    "fluid": false
                 }
             ]
         }
@@ -74,14 +127,27 @@
 			"blockGap": "0.5rem"
 		},
 		"typography": {
-			"fontSize": "var(--wp--preset--font-size--size1)",
-			"fontFamily": "var(--wp--preset--font-family--helvetica-arial)",
+            "fontSize": "var(--wp--preset--font-size--sm)",
+            "fontFamily": "var(--wp--preset--font-family--archivo-regular)",
 			"lineHeight": "1.5"
 		},
 		"elements": {
 			"h1": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--size4)"
+                    "fontFamily": "var(--wp--preset--font-family--archivonarrow-bold)",
+                    "fontSize": "var(--wp--preset--font-size--sm)"
+				}
+			},
+			"h2": {
+				"typography": {
+                    "fontFamily": "var(--wp--preset--font-family--archivonarrow-bold)",
+                    "fontSize": "var(--wp--preset--font-size--lg)"
+				}
+			},
+			"h3": {
+				"typography": {
+                    "fontFamily": "var(--wp--preset--font-family--archivonarrow-bold)",
+                    "fontSize": "var(--wp--preset--font-size--md)"
 				}
 			}
 		},

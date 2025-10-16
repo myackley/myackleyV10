@@ -10,11 +10,32 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: myackleyV10
 */
 
-main {
+/* resets */
+main.wp-block-group {
+    margin-block-start: 0;
     padding-top: 0;
     padding-right: 0;
     padding-bottom: 0;
     padding-left: 0;
 }
 
-.lead {}
+html {
+    /* background-color: #0d141f; */
+}
+
+/* typography */
+.lead {
+    font-size: 1.5rem;
+}
+
+a {
+    color: var(--wp--preset--color--link);
+}
+
+/* block spacing */
+main > .wp-block-group {
+    padding-top: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 1.5rem;
+    padding-left: 1rem;
+}

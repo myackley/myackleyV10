@@ -8,6 +8,10 @@
  * @since 1.0.0
  */
 
+add_action('wp_enqueue_scripts', function() {
+    wp_enqueue_style('myackleyV10', get_stylesheet_directory_uri() . '/style.css');
+});
+
 function myackleyV10_register_pattern_categories() {
 
     if ( function_exists( 'register_block_pattern_category' ) ) {
@@ -50,5 +54,5 @@ add_action( 'init', 'myackleyV10_register_pattern_categories' );
 add_filter( 'render_block_core/post-title', function( $block_content, $block ) {
 	if(!empty($block["attrs"]["className"]) && $block["attrs"]["className"] != "portfolio-query") return $block_content;
 		
-	return sprintf("%s<div style='margin-bottom:%s'><a href='%s' target='_blank' rel='noopener'>Website</a></h3><p><em>%s</em><br/>%s</p><p>%s</p></div>",$block_content,"10px",get_field("url"),DateTime::createFromFormat('Ymd', get_field("created_date"))->format('m/d/Y'),get_field("about"),get_field("solutions"));
+	return sprintf("%s<div style='margin-bottom:%s'><p><em>Created: %s</em> | <a href='%s' target='_blank' rel='noopener'>View Website</a></p><p>%s</p><p>%s</p></div>",$block_content,"10px",DateTime::createFromFormat('Ymd', get_field("created_date"))->format('m/d/Y'),get_field("url"),get_field("about"),get_field("solutions"));
 }, 10, 2 );
