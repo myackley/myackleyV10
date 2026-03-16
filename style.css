@@ -23,14 +23,86 @@ html {
     /* background-color: #0d141f; */
 }
 
-/* typography */
-.lead {
-    font-size: 1.5rem;
+.maintenance-cover {
+    height: 100vh;
 }
 
-a {
-    color: var(--wp--preset--color--link);
+footer {
+    margin-block-start: 0;
 }
+
+/* typography */
+.lead {
+    font-size: 1.35rem;
+}
+
+/* front page intro cols */
+
+.intro-cols {
+    background-color: #ccc;
+    border-radius: 0.25rem;
+    padding: 1.5rem;    
+}
+.intro-content {
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0;
+}
+
+.intro-photo {
+    transform: rotate(4deg);
+    position: relative;
+    top: 1.5rem;
+    left: 0;
+    right: 0;
+    img {
+        border-radius: 0.125rem;
+        box-shadow: 3px 3px 10px rgba(0,0,0,0.15);
+    }
+}
+
+.intro-col {
+    position: relative;
+    text-align: center;
+}
+
+@media all and (min-width: 782px) and (max-width: 999px) {
+    .intro-cols {
+        flex-direction: column;
+        .wp-block-column {
+            flex-basis: 100% !important;
+        }
+    }
+}
+
+@media all and (min-width: 1000px) {
+    .intro-cols {
+        background-color: transparent;
+        border-radius: 0;
+        padding: 0;
+    }
+    
+    .intro-content {
+        background-color: #ccc;
+        border-radius: 0.25rem;
+        padding-top: 1.5rem;
+        padding-right: 2.75rem;
+        padding-bottom: 1.5rem;
+        padding-left: 1.5rem;
+    }
+
+    .intro-col {
+        text-align: left;
+    }
+
+    .intro-photo {
+        position: absolute;
+        top: 1.5rem;
+        right: 0;
+        left: -1rem;
+    }
+}
+
 
 /* block spacing */
 main > .wp-block-group {
